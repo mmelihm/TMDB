@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,11 +44,13 @@ fun SearchScreen(
     searchViewModel: SearchViewModel = hiltViewModel()
 ) {
     val trend: LazyPagingItems<Trends> = trendViewModel.trendList.collectAsLazyPagingItems()
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     val searchResults: LazyPagingItems<Searchs> = searchViewModel.searchList.collectAsLazyPagingItems()
-    var iconClick by remember { mutableStateOf(false) }
+    var iconClick by rememberSaveable { mutableStateOf(false) }
 
     val focusRequester = remember { FocusRequester() }
+    val searchGridState = rememberLazyGridState()
+    val trendGridState = rememberLazyGridState()
 
     ExitHome(navController)
 
@@ -104,7 +107,7 @@ fun SearchScreen(
                             LazyVerticalGrid(
                                 modifier = Modifier.height(700.dp),
                                 columns = GridCells.Fixed(2),
-                                state = rememberLazyGridState(),
+                                state = searchGridState,
                                 contentPadding = PaddingValues(10.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -127,7 +130,7 @@ fun SearchScreen(
                             LazyVerticalGrid(
                                 modifier = Modifier.height(700.dp),
                                 columns = GridCells.Fixed(2),
-                                state = rememberLazyGridState(),
+                                state = trendGridState,
                                 contentPadding = PaddingValues(10.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)

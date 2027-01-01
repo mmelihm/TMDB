@@ -47,8 +47,7 @@ fun LoginScreen(navController: NavController,userViewModel : UserViewModel = hil
             EmailTextField(
                 placeholder = "Enter Your Email",
                 value = email,
-                onValueChange = {email = it},
-                onFocusChanged = {email = ""}
+                onValueChange = { email = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))
@@ -56,8 +55,7 @@ fun LoginScreen(navController: NavController,userViewModel : UserViewModel = hil
             PasswordTextField(
                 placeholder = "Enter Your Password",
                 value = password,
-                onValueChange = {password = it},
-                onFocusChanged = {password = ""}
+                onValueChange = { password = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))
@@ -71,7 +69,7 @@ fun LoginScreen(navController: NavController,userViewModel : UserViewModel = hil
 
             Buttons(
                 onClick = {
-                    if (email.isNotBlank()||password.isNotBlank()){
+                    if (email.isNotBlank() && password.isNotBlank()) {
                         userViewModel.login(
                             email,password,
                             onSuccess = {

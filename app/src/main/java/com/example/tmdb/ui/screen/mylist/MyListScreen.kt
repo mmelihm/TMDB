@@ -59,6 +59,7 @@ fun MyListScreen(
     }
     ExitHome(navController)
     val myLists = myListViewModel.myList.value
+    val myListGridState = rememberLazyGridState()
         Scaffold(
             bottomBar = {
                 NavigateScreen(navController)
@@ -110,7 +111,7 @@ fun MyListScreen(
                     Box {
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(2),
-                            state = rememberLazyGridState(),
+                            state = myListGridState,
                             contentPadding = PaddingValues(10.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -151,6 +152,7 @@ fun MyListScreen(
             onConfirm = {
                 expanded = false
                 logOut = false
+                userViewModel.logout()
                 navController.navigate("loginscreen") {
                     popUpTo(0) { inclusive = true }
                 }

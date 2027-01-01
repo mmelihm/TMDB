@@ -39,7 +39,8 @@ class MovieTvViewModel @Inject constructor(private val getMovieTvAPI: GetMovieTv
                     release_date = result.release_date,
                     media_type = media_type,
                     name = result.name,
-                    first_air_date = result.first_air_date
+                    first_air_date = result.first_air_date,
+                    genres = result.genres
                 )
             } catch (e: Exception) {
                 movieTvDetail.value = null

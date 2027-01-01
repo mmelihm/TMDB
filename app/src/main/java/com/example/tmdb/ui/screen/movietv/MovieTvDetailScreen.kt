@@ -19,7 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-import com.example.tmdb.ui.components.NavigateScreen
 import com.example.tmdb.ui.components.TitleText
 import com.example.tmdb.ui.screen.movietvsimilar.MovieTvSimilarScreen
 import com.example.tmdb.ui.screen.movietvsimilar.MovieTvSimilarViewModel
@@ -102,7 +101,7 @@ fun MovieTvDetailScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(Icons.Filled.Close, contentDescription = "Back")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                 }
                 TitleText(
                     text = if (isMovie) "Movie Details" else "Series Details",
@@ -121,7 +120,7 @@ fun MovieTvDetailScreen(
                                 premire_date = movieTvDetail?.release_date
                                     ?: movieTvDetail?.first_air_date,
                                 movieTvName = movieTvDetail?.title ?: movieTvDetail?.name,
-                                media_type = movieTvDetail?.media_type
+                                media_type = if (isMovie) "movie" else "tv"
                             )
                         }
                     }
@@ -132,8 +131,7 @@ fun MovieTvDetailScreen(
                     )
                 }
             }
-        },
-        bottomBar = { NavigateScreen(navController) }
+        }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -172,11 +170,22 @@ fun MovieTvDetailScreen(
                 Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
                     TitleText(
                         text = movieTvDetail?.let { detail ->
-                            "${detail.media_type?.uppercase()}\n${detail.title ?: detail.name}"
+                            "${if (isMovie) "MOVIE" else "TV SERIES"}\n${detail.title ?: detail.name}"
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
                     movieTvDetail?.overview?.let { Text(text = it) }
+                    movieTvDetail?.genres
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.joinToString { it.name }
+                        ?.let { genres ->
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Genres: $genres",
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "Premiere Date: ${movieTvDetail?.release_date ?: movieTvDetail?.first_air_date}",
@@ -212,7 +221,14 @@ fun MovieTvDetailScreen(
                         MovieTvSimilarScreen(
                             movieTvSimilars = similar,
                             onClick = {
-                                navController.navigate(MovieTvDetailRoute.create(similar.id, isMovie))
+                                val similarIsMovie = when (similar.media_type) {
+                                    "movie" -> true
+                                    "tv" -> false
+                                    else -> isMovie
+                                }
+                                navController.navigate(
+                                    MovieTvDetailRoute.create(similar.id, similarIsMovie)
+                                )
                             }
                         )
                     }

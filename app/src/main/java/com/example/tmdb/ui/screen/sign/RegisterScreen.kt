@@ -50,8 +50,7 @@ fun RegisterScreen(navController: NavController,userViewModel: UserViewModel = h
             NameTextField(
                 placeholder = "Enter Your UserName",
                 value = name,
-                onValueChange = {name = it},
-                onFocusChanged = { name = ""}
+                onValueChange = { name = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))
@@ -59,8 +58,7 @@ fun RegisterScreen(navController: NavController,userViewModel: UserViewModel = h
             EmailTextField(
                 placeholder = "Enter Your Email",
                 value = email,
-                onValueChange = {email = it},
-                onFocusChanged = {email = ""}
+                onValueChange = { email = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))
@@ -68,8 +66,7 @@ fun RegisterScreen(navController: NavController,userViewModel: UserViewModel = h
             PasswordTextField(
                 placeholder = "Enter Your Password",
                 value = password,
-                onValueChange = {password = it},
-                onFocusChanged = {password = ""}
+                onValueChange = { password = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))
@@ -77,8 +74,7 @@ fun RegisterScreen(navController: NavController,userViewModel: UserViewModel = h
             PasswordTextField(
                 placeholder = "Enter Your Password",
                 value = checkpassword,
-                onValueChange = {checkpassword = it},
-                onFocusChanged = {checkpassword = ""}
+                onValueChange = { checkpassword = it }
             )
 
             Spacer(modifier = Modifier.padding(10.dp))

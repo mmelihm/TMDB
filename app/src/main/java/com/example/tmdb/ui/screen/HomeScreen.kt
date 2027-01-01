@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -42,6 +43,7 @@ fun HomeScreen(
 ) {
     val popularMovie: LazyPagingItems<PopularMovies> = popularMovieViewModel.popularMovieList.collectAsLazyPagingItems()
     val popularSerie: LazyPagingItems<PopularSeries> = populerSerieViewModel.popularSerieList.collectAsLazyPagingItems()
+    val listState = rememberLazyListState()
     ExitHome(navController)
     Scaffold(
         topBar = {
@@ -68,7 +70,7 @@ fun HomeScreen(
             if (loadcheck) {
                 LoadingImage()
             } else {
-                LazyColumn {
+                LazyColumn(state = listState) {
                     item {
                         Box(modifier = Modifier.fillMaxWidth()) {
                             TitleText(text = "Popular Movie", modifier = Modifier)

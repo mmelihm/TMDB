@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -21,7 +22,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,8 +51,10 @@ fun SeriesScreen(
 
     val popularSerie: LazyPagingItems<PopularSeries> = populerSerieViewModel.popularSerieList.collectAsLazyPagingItems()
     val topSerie: LazyPagingItems<TopSeries> = topSerieViewModel.topSerieList.collectAsLazyPagingItems()
-    var clickCheck by remember { mutableStateOf(false) }
+    var clickCheck by rememberSaveable { mutableStateOf(false) }
     val filteredseries: LazyPagingItems<SerieFilters> = serieFilterViewModel.seriefilterlist.collectAsLazyPagingItems()
+    val listState = rememberLazyListState()
+    val filteredGridState = rememberLazyGridState()
 
     ExitHome(navController)
     Scaffold(
@@ -79,7 +82,7 @@ fun SeriesScreen(
             if (loadcheck){
                 LoadingImage()
             } else {
-                LazyColumn {
+                LazyColumn(state = listState) {
                     item {
                         SerieFilterButtons(
                             serieFilterViewModel = serieFilterViewModel,
@@ -91,7 +94,7 @@ fun SeriesScreen(
                                     LazyVerticalGrid(
                                         modifier = Modifier.height(700.dp),
                                         columns = GridCells.Fixed(2),
-                                        state = rememberLazyGridState(),
+                                        state = filteredGridState,
                                         contentPadding = PaddingValues(10.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)

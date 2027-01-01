@@ -8,5 +8,11 @@ data class MovieTvDetail(
     val poster_path: String?,
     val release_date: String?,
     val first_air_date: String?,
-    val media_type: String?
+    val media_type: String?,
+    val genres: List<MovieTvGenre> = emptyList()
+)
+
+data class MovieTvGenre(
+    val id: Int,
+    val name: String
 )

@@ -2,12 +2,12 @@
 
 An Android movie and TV series discovery client built with **Kotlin**, **Jetpack Compose**, and **Material 3**, powered by [The Movie Database (TMDB)](https://www.themoviedb.org/) API.
 
-[![Download APK](https://img.shields.io/badge/Download-TMDB.apk%20(v1.1.0)-C90000?style=for-the-badge&logo=android)](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk)
+[![Download APK](https://img.shields.io/badge/Download-TMDB.apk%20(v1.2.0)-C90000?style=for-the-badge&logo=android)](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk)
 
 > To try the application immediately, download the latest debug-signed APK:
-> **[Download APP (v1.1.0)](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk)** · [All Releases](https://github.com/mmelihm/TMDB/releases)
+> **[Download APP (v1.2.0)](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk)** · [All Releases](https://github.com/mmelihm/TMDB/releases)
 >
-> *Note: The release APK is signed with Android's debug signing key and is intended for testing and sideloading.*
+> *Note: The release APK is debug-signed for testing and sideloading. Android may require uninstalling an older build signed with a different key; uninstalling clears its local accounts and watchlist.*
 
 ---
 
@@ -18,9 +18,10 @@ An Android movie and TV series discovery client built with **Kotlin**, **Jetpack
 - **Daily Trending & Multi-Search**: Discover daily trending movies and series or search across both in real time with paginated results (double-tap the Search tab to focus the search bar).
 - **Rich Title Details**:
   - Embedded **YouTube trailer player** with automatic fallback to poster artwork if a playable trailer is unavailable.
-  - Title overview, media type, and premiere/release date.
+  - Dedicated detail pages with title overview, movie/series genres, and premiere/release date.
   - **Streaming Watch Providers** showing available flatrate platforms (`TR` region).
-  - **Similar Recommendations** carousel linking directly to related movies and TV series.
+  - **Similar Recommendations** carousel opening each recommendation in its own detail page.
+- **Navigation State**: Returning from a title keeps the previous catalog/search scroll position.
 - **Personal Watchlist ("My List")**: Bookmark favorite movies and TV shows per account, stored locally in Room.
 - **Local Account Management**: Register, sign in, log out, and delete accounts stored locally on-device with cascading cleanup of saved lists.
 - **Material 3 Light & Dark Theme**: Custom red-accented theme adapting to system dark/light mode with edge-to-edge layout support.
@@ -69,7 +70,7 @@ app/src/main/java/com/example/tmdb/
 
 ## Installation (APK)
 
-1. Download **`TMDB.apk`** from the [latest release](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk).
+1. Download **`TMDB.apk` (v1.2.0)** from the [latest release](https://github.com/mmelihm/TMDB/releases/latest/download/TMDB.apk).
 2. Open the downloaded file on your Android device and allow installation from unknown sources if prompted.
 3. Launch **TMDB**, create a local account via **Sign In**, and start browsing movies and TV series.
 
